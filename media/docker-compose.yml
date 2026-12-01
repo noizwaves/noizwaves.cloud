@@ -121,6 +121,41 @@ services:
       - traefik.http.routers.prowlarr.tls=true
       - traefik.http.routers.prowlarr.service=prowlarr
 
+  seerr:
+    image: ghcr.io/seerr-team/seerr:v3.5.2@sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2
+    container_name: seerr
+    init: true
+    restart: unless-stopped
+    networks:
+      - web
+      - ntfy
+    environment:
+      - TZ=${TZ}
+    volumes:
+      - type: bind
+        source: ../../cloud-data/seerr/config
+        target: /app/config
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:5055/api/v1/settings/public"]
+      start_period: 20s
+      timeout: 3s
+      interval: 15s
+      retries: 3
+    security_opt:
+      - no-new-privileges
+    cap_drop:
+      - ALL
+    labels:
+      - traefik.enable=true
+      - traefik.http.services.seerr.loadbalancer.server.port=5055
+      - traefik.http.routers.seerr.rule=Host(`seerr.${CLOUD_DOMAIN}`)
+      - traefik.http.routers.seerr.tls.certresolver=mytlschallenge
+      - traefik.http.routers.seerr.entrypoints=web-secured
+      - traefik.http.routers.seerr.tls=true
+      - traefik.http.routers.seerr.service=seerr
+
 networks:
   web:
     external: true
