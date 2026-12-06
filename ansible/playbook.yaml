@@ -76,6 +76,31 @@
         owner: root
         mode: "644"
 
+- name: Tailscale journal filtering
+  hosts: odroid
+  become: true
+  tasks:
+    - name: Create Tailscale systemd drop-in directory
+      ansible.builtin.file:
+        path: /etc/systemd/system/tailscaled.service.d
+        state: directory
+        owner: root
+        group: root
+        mode: "755"
+    - name: Filter recurring Tailscale messages to reduce eMMC writes
+      ansible.builtin.copy:
+        src: files/tailscaled-journal-filter.conf
+        dest: /etc/systemd/system/tailscaled.service.d/override.conf
+        owner: root
+        group: root
+        mode: "644"
+      notify: Reload systemd for the Tailscale journal filter
+  handlers:
+    - name: Reload systemd for the Tailscale journal filter
+      # A Tailscale restart can interrupt the connection running this play.
+      ansible.builtin.systemd_service:
+        daemon_reload: true
+
 - name: Docker
   hosts: all
   become: true
