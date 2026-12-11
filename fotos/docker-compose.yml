@@ -48,7 +48,7 @@ services:
 
   webdav:
     # LinuxServer includes dav-ext for WebDAV PROPFIND/OPTIONS support.
-    image: lscr.io/linuxserver/nginx:1.30.8-r1-ls388@sha256:fbed584b23bac7ceb529ee66bb1e1e652bdbcbabc191442c83144a496c6b9585
+    image: lscr.io/linuxserver/nginx:1.30.9-r0-ls391@sha256:8811155b7e96f4dfa355e6645f844800fd025e03445fb531a72cabd01a847358
     container_name: fotos_webdav
     hostname: fotos_webdav
     restart: unless-stopped
