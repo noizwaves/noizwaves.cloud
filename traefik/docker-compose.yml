@@ -67,7 +67,7 @@ services:
       - traefik.http.routers.api.middlewares=authelia@docker
 
   certs-dumper:
-    image: ghcr.io/kereis/traefik-certs-dumper:1.8.34@sha256:43ef6d16182cbbfb4f3317b7eb6aeaa52a54f1bdcd8c9c641406e3de686c63de
+    image: ghcr.io/kereis/traefik-certs-dumper:1.8.35@sha256:aee08622506326b0ec0a041e60b30811aa492a09ee7ef8fab241af060eb41de2
     container_name: traefik-certs-dumper
     restart: unless-stopped
     network_mode: none
