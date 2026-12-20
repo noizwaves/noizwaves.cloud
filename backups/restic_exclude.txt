@@ -15,6 +15,7 @@
 /home/cloud/cloud-data/gitea/data/ssh/
 /home/cloud/cloud-data/immich/model-cache
 /home/cloud/cloud-data/immich/redis
+/home/cloud/cloud-data/immich/server-cache
 /home/cloud/cloud-data/immich/upload
 /home/cloud/cloud-data/influxdb/
 /home/cloud/cloud-data/k2d/

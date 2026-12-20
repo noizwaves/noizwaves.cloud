@@ -20,6 +20,7 @@ services:
       - IMMICH_WORKERS_INCLUDE=api,microservices
     volumes:
       - ${UPLOAD_LOCATION}:/usr/src/app/upload
+      - ../../cloud-data/immich/server-cache:/cache
       - ../../cloud-data/resilio-sync/data/pictures-data/iCloud_Photos:/external/adam:ro
       - ../../cloud-data/resilio-sync/data/pictures-data/Lauren Photos:/external/lauren:ro
       - /mnt/media2/Photography:/external/photography:ro
