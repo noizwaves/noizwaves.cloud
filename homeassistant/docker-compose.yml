@@ -1,6 +1,6 @@
 services:
   app:
-    image: lscr.io/linuxserver/homeassistant:2026.12.3-ls275@sha256:54e0aae0d1637002979601f0dfc13836839e8c29f7e9e8812a1b933161479edd
+    image: lscr.io/linuxserver/homeassistant:2026.12.4-ls279@sha256:641c9527da048a520d9a1c0b541efcb8acdfabca78a95cdfe98aec31e4c6fb66
     container_name: homeassistant-app
     restart: unless-stopped
     network_mode: host
