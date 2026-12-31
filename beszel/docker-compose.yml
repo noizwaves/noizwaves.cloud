@@ -1,6 +1,6 @@
 services:
   hub:
-    image: docker.io/henrygd/beszel:0.21.2@sha256:b0be90bd4aee2993fde763032a5098ce4386fba43cfe5031ec017b8d9e8c97a2
+    image: docker.io/henrygd/beszel:0.22.0@sha256:656c76dd6673ad5ae6455b1eb467f681145822bcaa9269bf7c6841e6241a9fe4
     container_name: beszel_hub
     restart: unless-stopped
     user: "1000:1000"
@@ -38,7 +38,7 @@ services:
       - traefik.http.routers.beszel.tls.certresolver=mytlschallenge
 
   agent:
-    image: docker.io/henrygd/beszel-agent-intel:0.21.2@sha256:4a08d383f2a61cde577f5769e258bb729a6fdd6e5e777bc866f1d3037443c85c
+    image: docker.io/henrygd/beszel-agent-intel:0.22.0@sha256:97d3324f41c33c2804cd0182e1c474e21f4574c32f41e5533488d97ab4a6bf99
     container_name: beszel_agent
     restart: unless-stopped
     cap_add:
