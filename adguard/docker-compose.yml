@@ -32,6 +32,18 @@ services:
       - traefik.http.routers.adguard.tls=true
       - traefik.http.routers.adguard.tls.certresolver=mytlschallenge
 
+  sync:
+    image: ghcr.io/bakito/adguardhome-sync:v0.10.4@sha256:9d75a47a977f45f19602ceb6a0c739541100d4c9d33b2663f8b0609a84b21d73
+    container_name: adguard-sync
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - .env
+    volumes:
+      - ./sync.yaml:/config/adguardhome-sync.yaml:ro
+    depends_on:
+      - app
+
 networks:
   web:
     external: true
