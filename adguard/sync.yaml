@@ -1,0 +1,20 @@
+# The replica address and all credentials come from .env
+cron: "*/10 * * * *"
+runOnStart: true
+
+origin:
+  url: http://127.0.0.1:3000
+
+# Scheduled syncs only, with no web UI or API listening on the host
+api:
+  port: 0
+
+# Everything is synced unless turned off here
+features:
+  # Pausing protection on odroid should pause it on the replica too
+  protectionStatus: true
+  # DHCP and TLS settings are specific to each machine
+  dhcp:
+    serverConfig: false
+    staticLeases: false
+  tlsConfig: false
